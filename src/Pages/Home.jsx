@@ -7,6 +7,7 @@ import PromoBanner from "../Components/PromoBanner";
 import Newsletter from "../Components/Newsletter";
 
 import { fetchProducts } from "../redux/slices/productSlice";
+import { Link } from "react-router-dom";
 
 const allowedCategories = [
   "smartphones",
@@ -64,7 +65,7 @@ const Home = () => {
               
             </div>
 
-            <a href="/shop" className="text-sm font-semibold text-[#A47C4F] transition hover:text-[#242424]">View All Products →</a>
+            <Link to="/shop" className="text-sm font-semibold text-[#A47C4F] transition hover:text-[#242424]"> View All Products →</Link>
 
           </div>
 

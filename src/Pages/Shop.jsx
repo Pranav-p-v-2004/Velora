@@ -153,22 +153,18 @@ const Shop = () => {
 
         {/* Products */}
         {loading ? (
-          <div className="py-20 text-center text-gray-500">
-            Loading products...
-          </div>
+          <div className="py-20 text-center text-gray-500">Loading products...</div>
+
         ) : error ? (
           <div className="py-20 text-center text-red-500">
             {String(error)}
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="py-20 text-center">
-            <h3 className="text-xl font-semibold text-[#242424]">
-              No Products Found
-            </h3>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Try another category or search term.
-            </p>
+            <h3 className="text-xl font-semibold text-[#242424]">No Products Found</h3>
+  
+            <p className="mt-2 text-sm text-gray-500"> Try another category or search term. </p>  
+           
           </div>
         ) : (
           <>
