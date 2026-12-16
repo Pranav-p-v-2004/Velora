@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FiInstagram, FiFacebook, FiTwitter, FiArrowUpRight, } from "react-icons/fi";
+import { FaCopyright } from "react-icons/fa";
 
 const Footer = () => {
     return (
@@ -47,8 +48,6 @@ const Footer = () => {
                     <div>
                         <h3 className="mb-6 text-sm font-semibold uppercase tracking-widest"> Stay Connected </h3>
 
-
-
                         <p className="mb-5 text-sm leading-6 text-gray-400"> Subscribe to receive updates about our latest collections.</p>
 
 
@@ -64,7 +63,7 @@ const Footer = () => {
                 </div>
 
                 <div className="mt-16 flex flex-col justify-between gap-4 border-t border-gray-700 pt-7 text-xs text-gray-500 sm:flex-row">
-                    <p>© 2026 VELORA. All rights reserved.</p>
+                    <p className="flex items-center gap-1"><FaCopyright/> 2026 VELORA. All rights reserved.</p>
                     <p>Designed for a better shopping experience.</p>
                 </div>
             </div>

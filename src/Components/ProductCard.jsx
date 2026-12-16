@@ -16,6 +16,7 @@ const ProductCard = ({ product }) => {
 
   const handleAddToCart = () => {
     dispatch(addToCart(product));
+    
   };
 
   const handleWishlist = () => {
