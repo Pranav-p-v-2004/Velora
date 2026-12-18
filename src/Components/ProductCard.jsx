@@ -10,13 +10,13 @@ const ProductCard = ({ product }) => {
   const wishlistItems = useSelector(
     (state) => state.wishlist.items
   );
+
   const isWishlisted = wishlistItems.some(
     (item) => item.id === product.id
   );
 
   const handleAddToCart = () => {
     dispatch(addToCart(product));
-    
   };
 
   const handleWishlist = () => {
@@ -30,15 +30,12 @@ const ProductCard = ({ product }) => {
       <div className="relative overflow-hidden rounded-xl bg-[#F1EEE8]">
 
         <Link to={`/product/${product.id}`}>
-          <img src={product.thumbnail} alt={product.title} className="h-64 w-full object-contain p-5 transition duration-500 group-hover:scale-105 sm:h-72"/>        
+          <img
+            src={product.thumbnail}
+            alt={product.title}
+            className="h-64 w-full object-contain p-5 transition duration-500 group-hover:scale-105 sm:h-72"
+          />
         </Link>
-
-        {/* Discount Badge */}
-        {product.discountPercentage > 0 && (
-          <span className="absolute left-3 top-3 bg-[#242424] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
-            {Math.round(product.discountPercentage)}% OFF
-          </span>
-        )}
 
         {/* Wishlist */}
         <button
@@ -66,28 +63,37 @@ const ProductCard = ({ product }) => {
       {/* Product Information */}
       <div className="pt-4">
 
-        <p className="mb-2 text-xs capitalize tracking-wide text-gray-500">{product.category}</p>
+        <p className="mb-2 text-xs capitalize tracking-wide text-gray-500">
+          {product.category}
+        </p>
 
-        <Link to={`/product/${product.id}`}><h3 className="line-clamp-1 text-sm font-medium text-[#242424] transition hover:text-[#A47C4F]">
-            {product.title}</h3> </Link>
+        <Link to={`/product/${product.id}`}>
+          <h3 className="line-clamp-1 text-sm font-medium text-[#242424] transition hover:text-[#A47C4F]">
+            {product.title}
+          </h3>
+        </Link>
 
+        {/* Product Price and Rating */}
         <div className="mt-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-[#242424]">  ${product.price} </span>
 
-            <span className="text-xs text-gray-400 line-through">
-              $
-              {(
-                product.price /
-                (1 - product.discountPercentage / 100)
-              ).toFixed(2)}
-            </span>
-          </div>
-          <span className="text-xs text-gray-500">★ {product.rating} </span>
+          <span className="text-sm font-semibold text-[#242424]">
+            ${product.price.toFixed(2)}
+          </span>
+
+          <span className="text-xs text-gray-500">
+            ★ {product.rating}
+          </span>
+
         </div>
-        <Link to={`/product/${product.id}`} className="mt-3 inline-flex items-center gap-1 text-xs text-gray-500 transition hover:text-[#A47C4F]">
-          View Details <FiArrowUpRight /></Link>
-        
+
+        {/* View Details */}
+        <Link
+          to={`/product/${product.id}`}
+          className="mt-3 inline-flex items-center gap-1 text-xs text-gray-500 transition hover:text-[#A47C4F]"
+        >
+          View Details <FiArrowUpRight />
+        </Link>
+
       </div>
     </div>
   );
